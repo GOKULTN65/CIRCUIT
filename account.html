@@ -1,83 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ta" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Account · circuit</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="site.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account & Order History - RoboCircuits</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#ff4500', darkBg: '#0f0f11', cardBg: '#18181b' } } } }
+    </script>
 </head>
-<body class="bg-ink font-sans text-white antialiased" data-nav="Account" data-footer-links>
-<div id="site-header"></div>
+<body class="bg-darkBg text-gray-100 font-sans min-h-screen flex flex-col">
 
-<main class="flex min-h-[764px] flex-col gap-7 px-5 pb-12 pt-7 sm:px-10 lg:px-20">
-  <p class="text-[13px] text-muted"><a href="index.html" class="hover:text-white">Home</a> &nbsp;/&nbsp; Account</p>
-  <div class="flex flex-col gap-2.5">
-    <h1 class="text-[32px] font-semibold leading-[1.2] text-snow">Hi, Maya.</h1>
-    <p class="text-sm text-muted">Your next build, at a glance. Sample account for Maya Patel · maya@example.com.</p>
-  </div>
-
-  <div class="flex flex-col gap-8 lg:flex-row">
-    <!-- Account navigation (unbuilt screens use "#") -->
-    <nav class="flex gap-2.5 overflow-x-auto pb-1 lg:w-[230px] lg:shrink-0 lg:flex-col lg:overflow-visible lg:pb-0" aria-label="Account">
-      <a href="account.html" class="shrink-0 whitespace-nowrap rounded-lg bg-tint p-3.5 text-sm text-snow">Account Overview</a>
-      <a href="#" class="shrink-0 whitespace-nowrap rounded-lg p-3.5 text-sm text-nav hover:text-white">Saved Items · 4</a>
-      <a href="#" class="shrink-0 whitespace-nowrap rounded-lg p-3.5 text-sm text-nav hover:text-white">Saved Projects · 2</a>
-      <a href="#" class="shrink-0 whitespace-nowrap rounded-lg p-3.5 text-sm text-nav hover:text-white">Recently Viewed</a>
-      <a href="#" class="shrink-0 whitespace-nowrap rounded-lg p-3.5 text-sm text-nav hover:text-white">Profile &amp; Preferences</a>
-      <a href="index.html" class="flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-line bg-surface px-4 py-2.5 text-[13px] font-semibold text-snow">Sign out</a>
-    </nav>
-
-    <div class="flex min-w-0 flex-1 flex-col gap-6">
-      <div class="grid gap-5 sm:grid-cols-3">
-        <div class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6">
-          <p class="text-[13px] text-muted">Saved products</p><p class="text-[28px] font-semibold text-snow">4</p>
-          <a href="#" class="text-[13px] text-accent">Open Saved Items →</a></div>
-        <div class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6">
-          <p class="text-[13px] text-muted">Saved projects</p><p class="text-[28px] font-semibold text-snow">2</p>
-          <a href="project-kits.html" class="text-[13px] text-accent">Open Saved Projects →</a></div>
-        <div class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6">
-          <p class="text-[13px] text-muted">Project skill level</p><p class="text-[28px] font-semibold text-snow">Beginner</p>
-          <a href="#" class="text-[13px] text-accent">Edit preferences →</a></div>
-      </div>
-
-      <section class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6">
-        <h2 class="text-[22px] font-semibold leading-tight text-snow">Your project shopping lists</h2>
-        <div class="flex items-center gap-5 border-b border-line py-3">
-          <div class="flex min-w-0 flex-1 flex-col gap-1.5 leading-normal"><p class="text-sm font-semibold text-snow">Smart Dorm Monitor</p><p class="text-[13px] text-muted">3 parts · $20.97 indicative subtotal</p></div>
-          <a href="project-kits.html" class="flex min-h-11 shrink-0 items-center rounded-lg border border-line bg-surface px-4 py-2.5 text-[13px] font-semibold text-snow">Open list →</a>
+    <header class="sticky top-0 z-50 bg-darkBg/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-white"><span class="text-primary"><i class="fa-solid fa-microchip"></i></span> RoboCircuits</a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                <a href="index.html" class="text-gray-300 hover:text-white">Home</a>
+                <a href="catalog.html" class="text-gray-300 hover:text-white">Catalog</a>
+                <a href="ai-assistant.html" class="text-gray-300 hover:text-white">AI Assistant</a>
+                <a href="account.html" class="text-primary">Account</a>
+            </nav>
         </div>
-        <div class="flex items-center gap-5 border-b border-line py-3">
-          <div class="flex min-w-0 flex-1 flex-col gap-1.5 leading-normal"><p class="text-sm font-semibold text-snow">First Arduino Project</p><p class="text-[13px] text-muted">4 parts · $26.96 indicative subtotal</p></div>
-          <a href="project-kits.html" class="flex min-h-11 shrink-0 items-center rounded-lg border border-line bg-surface px-4 py-2.5 text-[13px] font-semibold text-snow">Open list →</a>
+    </header>
+
+    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        <div class="bg-cardBg border border-gray-800 rounded-2xl p-6 mb-8 flex items-center gap-4">
+            <div class="w-16 h-16 bg-primary/20 text-primary rounded-full flex items-center justify-center text-2xl font-bold">GK</div>
+            <div>
+                <h1 class="text-2xl font-bold text-white">Gokul L.</h1>
+                <p class="text-gray-400 text-sm">gokul.robotics@example.com | Lord Jagannath College of Engineering</p>
+            </div>
         </div>
-        <p class="text-xs text-muted">Saved lists are planning tools, not orders.</p>
-      </section>
 
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="text-[22px] font-semibold leading-tight text-snow">Pick up where you left off</h2>
-        <a href="#" class="flex min-h-11 items-center rounded-lg border border-line bg-surface px-4 py-2.5 text-[13px] font-semibold text-snow">All browsing history · 4 →</a>
-      </div>
-      <div id="recent" class="grid gap-5 sm:grid-cols-2"></div>
-      <p class="text-[13px] text-nav">Illustrative USD prices; confirm with retailer. Verify specifications and availability before buying.</p>
+        <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-white">
+            <i class="fa-solid fa-box-archive text-primary"></i> Order History & Tracking
+        </h2>
+        
+        <div class="bg-cardBg border border-gray-800 rounded-xl overflow-hidden shadow-lg">
+            <div class="p-6 border-b border-gray-800 flex justify-between items-center">
+                <div>
+                    <span class="text-xs bg-green-500/20 text-green-400 px-2.5 py-1 rounded-full font-medium">Delivered</span>
+                    <p class="text-sm font-bold text-white mt-2">Order #RC-2026-8942</p>
+                    <p class="text-xs text-gray-400">Placed on: October 18, 2026 at 02:45 PM</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm font-bold text-white">$24.99</p>
+                    <p class="text-xs text-gray-400">Free Delivery via Amazon Prime</p>
+                </div>
+            </div>
+            <div class="p-6 bg-gray-900/50 flex items-center justify-between text-sm">
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1553406830-ef2513450d76?w=100" class="w-12 h-12 object-cover rounded-lg border border-gray-700" alt="Item">
+                    <div>
+                        <p class="font-medium text-white">Arduino Uno R3 Compatible Board</p>
+                        <p class="text-xs text-gray-400">Qty: 1 | Tracking ID: TRK98321049</p>
+                    </div>
+                </div>
+                <button class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-xs border border-gray-700 transition">View Details</button>
+            </div>
+        </div>
+    </main>
 
-      <div class="flex flex-wrap gap-3">
-        <a href="catalog.html" class="flex min-h-11 items-center rounded-lg bg-accent px-4 py-2.5 text-[13px] font-semibold text-ink">Browse Catalog →</a>
-        <a href="#" class="flex min-h-11 items-center rounded-lg border border-line bg-surface px-4 py-2.5 text-[13px] font-semibold text-snow">Profile &amp; Preferences</a>
-        <a href="index.html" class="flex min-h-11 items-center rounded-lg border border-line bg-surface px-4 py-2.5 text-[13px] font-semibold text-snow">Sign out</a>
-      </div>
-    </div>
-  </div>
-</main>
-<div id="site-footer"></div>
-
-<script>
-const recent = [
-  {img:'esp32.png', cat:'ESP32 board', name:'ESP32 DevKit V1', spec:'Wi-Fi + Bluetooth · 3.3V logic', price:8.99},
-  {img:'uno.png', cat:'Arduino board', name:'Arduino Uno R3-compatible board', spec:'ATmega328P · 5V logic', price:14.99},
-];
-document.getElementById('recent').innerHTML = recent.map(p => Circuit.card(p, {save:true})).join('');
-</script>
+    <footer class="bg-cardBg border-t border-gray-800 py-6 text-center text-gray-400 text-sm">
+        <p>&copy; 2026 RoboCircuits. All rights reserved.</p>
+    </footer>
 </body>
 </html>
