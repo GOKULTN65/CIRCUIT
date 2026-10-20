@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>circuit · Student tech, simplified.</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  /* Smooth page transition & interactive hover styles */
+  body { transition: opacity 0.25s ease-in-out; }
+  .page-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+<script src="site.js"></script>
+</head>
+<body class="bg-ink font-sans text-white antialiased page-fade-in" data-nav="Home">
+
+<div id="site-header"></div>
+
+<main class="flex flex-col gap-8 px-5 pb-12 pt-9 sm:px-10 lg:px-20">
+
+  <!-- Hero -->
+  <section class="flex flex-col gap-8 rounded-3xl border border-line bg-surface p-5 sm:p-8 lg:flex-row">
+    <div class="flex flex-col items-start gap-5 lg:w-[520px] lg:shrink-0">
+      <span class="rounded-full bg-accent px-2.5 py-[5px] text-[11px] font-semibold text-ink">BIG IDEAS. STUDENT-SIZED PRICES.</span>
+      <h1 class="text-4xl font-semibold leading-[1.03] sm:text-5xl lg:text-[56px]">Your next chapter.<br>Better equipped.</h1>
+      <p class="text-[17px] text-muted">Find student tech for your course, space and budget.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="catalog.html" class="flex min-h-[46px] items-center rounded-[10px] border border-accent bg-accent px-5 py-3 text-sm font-semibold text-ink hover:opacity-90 transition">Shop student essentials →</a>
+        <a href="ai-assistant.html" class="flex min-h-[46px] items-center rounded-[10px] border border-brand bg-brand px-5 py-3 text-sm font-semibold text-snow hover:opacity-90 transition">Ask Circuit AI</a>
+      </div>
+      <p class="text-[13px] text-accent">Student prices. Honest advice. No tech overwhelm.</p>
+    </div>
+
+    <div class="relative h-[300px] min-w-0 overflow-hidden rounded-2xl sm:h-[402px] lg:flex-1">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Laptop, headphones and desk lamp on a desk setup" class="absolute inset-0 size-full object-cover">
+      <a href="product-detail.html" class="absolute bottom-5 left-5 flex gap-5 rounded-xl bg-surface/90 backdrop-blur p-4 text-snow border border-line hover:border-accent transition">
+        <span class="flex flex-col gap-[3px]">
+          <span class="text-[11px] text-accent font-semibold">MEET CIRCUIT AIR 14</span>
+          <span class="text-[17px] font-semibold">More possibility. From $649.</span>
+        </span>
+        <svg class="size-5 shrink-0 self-center text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Departments -->
+  <section class="flex flex-col gap-6">
+    <div class="flex items-center justify-between gap-6">
+      <h2 class="text-[26px] font-semibold leading-[1.2]">A little of everything you need.</h2>
+      <a href="catalog.html" class="shrink-0 text-[13px] font-semibold text-accent hover:underline">View Catalog →</a>
+    </div>
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+      <a href="catalog.html?q=laptop" class="flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-[22px] hover:border-accent transition">
+        <svg class="size-[30px] text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span class="text-sm font-semibold">Laptops &amp; tablets</span>
+        <span class="text-xs text-muted">For every lecture →</span>
+      </a>
+      <a href="catalog.html?q=headphone" class="flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-[22px] hover:border-accent transition">
+        <svg class="size-[30px] text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.114 5.636a9 9 0 00-14.228 0M12 21a9 9 0 01-9-9c0-2.485 1.01-4.735 2.636-6.364M21 12a9 9 0 01-9 9m9-9a9 9 0 00-2.636-6.364M12 3v18"/></svg>
+        <span class="text-sm font-semibold">Audio</span>
+        <span class="text-xs text-muted">Find your focus →</span>
+      </a>
+      <a href="catalog.html" class="flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-[22px] hover:border-accent transition">
+        <svg class="size-[30px] text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <span class="text-sm font-semibold">Power &amp; cables</span>
+        <span class="text-xs text-muted">Stay connected →</span>
+      </a>
+      <a href="catalog.html?q=lamp" class="flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-[22px] hover:border-accent transition">
+        <svg class="size-[30px] text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 01-2 2h-0a2 2 0 01-2-2v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        <span class="text-sm font-semibold">Dorm essentials</span>
+        <span class="text-xs text-muted">Make room for you →</span>
+      </a>
+      <a href="project-kits.html" class="flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-[22px] hover:border-accent transition">
+        <svg class="size-[30px] text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M3 9h2m-2 6h2m14-6h2m-2 6h2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+        <span class="text-sm font-semibold">Project kits</span>
+        <span class="text-xs text-muted">Bring ideas to life →</span>
+      </a>
+      <a href="catalog.html" class="flex flex-col gap-3.5 rounded-2xl border border-line bg-surface p-[22px] hover:border-accent transition">
+        <svg class="size-[30px] text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+        <span class="text-sm font-semibold">Accessories</span>
+        <span class="text-xs text-muted">The finishing touches →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Student favorites + Ads Sidebar -->
+  <section class="flex flex-col lg:flex-row gap-8 items-start">
+    <div class="flex-1 flex flex-col gap-6 w-full">
+      <div class="flex items-center justify-between gap-6">
+        <h2 class="text-[26px] font-semibold leading-[1.2]">Campus favorites. Live Store Prices.</h2>
+        <a href="catalog.html" class="shrink-0 text-[13px] font-semibold text-accent hover:underline">View Catalog →</a>
+      </div>
+      <div id="home-product-grid" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <!-- Dynamic Cards rendering via site.js -->
+      </div>
+    </div>
+
+    <!-- Clean Non-intrusive Google AdSense Sidebar -->
+    <aside class="w-full lg:w-72 shrink-0 flex flex-col gap-4 sticky top-24">
+      <div class="rounded-2xl border border-line bg-surface p-4 text-center">
+        <span class="text-[10px] text-muted uppercase tracking-widest block mb-2">Sponsored Advertisement</span>
+        <div class="bg-ink border border-dashed border-line h-64 rounded-xl flex items-center justify-center text-xs text-muted">
+          Google AdSense Unit
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- AI discovery -->
+  <section class="flex flex-col gap-8 rounded-3xl border border-line bg-ink p-6 sm:p-10 lg:flex-row lg:gap-12">
+    <div class="flex flex-col items-start gap-[18px] lg:w-[495px] lg:shrink-0">
+      <span class="rounded-full bg-accent px-2.5 py-[5px] text-[11px] font-semibold text-ink">YOUR FRIEND WHO KNOWS TECH</span>
+      <h2 class="text-3xl font-semibold leading-normal sm:text-4xl">Less spec searching.<br>More “that’s the one.”</h2>
+      <p class="text-[15px] text-muted">Share your course and budget. Get a short list with clear reasons.</p>
+      <a href="ai-assistant.html" class="flex min-h-[46px] items-center rounded-lg border border-line bg-surface px-5 py-3 text-sm font-semibold text-snow hover:border-accent transition">Find my perfect fit ✧</a>
+      <p class="text-[11px] text-muted">AI advice can be wrong. Check before buying.</p>
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-5 rounded-2xl border border-line bg-surface p-5 sm:p-7 lg:flex-1">
+      <p class="text-sm font-semibold">Computer science setup under $800?</p>
+      <p class="text-sm text-accent">Laptop, hub and lamp: $736.56 total.</p>
+      <div class="flex flex-col gap-5 sm:flex-row">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80" alt="Laptop setup" class="h-[115px] w-full rounded-2xl object-cover sm:w-[150px] sm:shrink-0">
+        <div class="flex min-w-0 flex-1 flex-col gap-2">
+          <p class="text-[15px] font-semibold">Your everyday study setup</p>
+          <p class="text-[13px] text-muted">Laptop + hub + desk lamp</p>
+          <p class="text-[19px] font-semibold">$736.56 total</p>
+          <p class="text-xs text-accent">$63.44 under your budget ✓</p>
+          <a href="product-detail.html" class="flex min-h-11 items-center justify-center rounded-lg border border-accent bg-accent px-3.5 py-2 text-center text-[13px] font-semibold text-ink hover:opacity-90 transition">Buy via Direct Link (Amazon / Robu.in)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('home-product-grid');
+    if(grid) {
+      grid.innerHTML = Circuit.SAMPLE_PRODUCTS.slice(0, 6).map(p => Circuit.card(p, {save: true})).join('');
+    }
+  });
+</script>
+</body>
+</html

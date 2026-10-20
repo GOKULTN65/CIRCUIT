@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog · circuit</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="site.js"></script>
+</head>
+<body class="bg-ink font-sans text-white antialiased" data-nav="Catalog">
+<div id="site-header"></div>
+
+<main class="flex flex-col gap-8 px-5 pb-12 pt-9 sm:px-10 lg:px-20">
+  <h1 class="text-[32px] font-semibold leading-[1.2]">Catalog</h1>
+  <p class="text-[13px] text-nav">Component prices are illustrative USD starting prices. Confirm specifications, price and availability with the retailer.</p>
+
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span class="rounded-full bg-accent px-2.5 py-[5px] text-[11px] font-semibold text-ink">All electronics</span>
+      <span class="rounded-full bg-accent px-2.5 py-[5px] text-[11px] font-semibold text-ink">All prices</span>
+      <button id="clear" type="button" class="text-xs text-accent">Clear all</button>
+    </div>
+    <div class="flex items-center gap-3 text-[13px]">
+      <button id="toggle-filters" type="button" class="rounded-lg border border-line bg-surface px-3.5 py-2 font-semibold lg:hidden">Filters</button>
+      <span><span id="count">15</span> results &nbsp;·&nbsp; Sort: Recommended ⌄</span>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-8 lg:flex-row">
+    <!-- Filters -->
+    <aside id="filters" class="hidden w-full flex-col gap-6 lg:flex lg:w-[230px] lg:shrink-0">
+      <h2 class="text-xl font-semibold leading-[1.2]">Filters</h2>
+      <fieldset class="flex flex-col gap-2.5 border-b border-surface pb-6" data-group="cat">
+        <legend class="mb-2.5 text-sm font-semibold">Category −</legend>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" value="Laptops" class="accent-[#ff5722]"> Laptops</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" value="Sensors" class="accent-[#ff5722]"> Sensors</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" value="Arduino boards" class="accent-[#ff5722]"> Arduino boards</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" value="ESP32/Wi-Fi boards" class="accent-[#ff5722]"> ESP32/Wi-Fi boards</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" value="Motors &amp; drivers" class="accent-[#ff5722]"> Motors &amp; drivers</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" value="Prototyping supplies" class="accent-[#ff5722]"> Prototyping supplies</label>
+      </fieldset>
+      <fieldset class="flex flex-col gap-2.5 border-b border-surface pb-6" data-group="price">
+        <legend class="mb-2.5 text-sm font-semibold">Price −</legend>
+        <p class="text-[13px] text-muted">$0 — $1,000</p>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" value="u500" class="accent-[#ff5722]"> Under $500</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" value="u1000" class="accent-[#ff5722]"> Under $1,000</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" value="o1000" class="accent-[#ff5722]"> Over $1,000</label>
+      </fieldset>
+      <fieldset class="flex flex-col gap-2.5 border-b border-surface pb-6">
+        <legend class="mb-2.5 text-sm font-semibold">Best for −</legend>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="accent-[#ff5722]"> Everyday study</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="accent-[#ff5722]"> Coding &amp; engineering</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="accent-[#ff5722]"> Creative coursework</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="accent-[#ff5722]"> Gaming</label>
+      </fieldset>
+      <fieldset class="flex flex-col gap-2.5 border-b border-surface pb-6">
+        <legend class="mb-2.5 text-sm font-semibold">Logic level −</legend>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="accent-[#ff5722]"> 5V logic</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="accent-[#ff5722]"> 3.3V logic</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="accent-[#ff5722]"> Dual supply</label>
+      </fieldset>
+      <fieldset class="flex flex-col gap-2.5 border-b border-surface pb-6">
+        <legend class="mb-2.5 text-sm font-semibold">Condition −</legend>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="accent-[#ff5722]"> New</label>
+      </fieldset>
+      <fieldset class="flex flex-col gap-2.5 border-b border-surface pb-6">
+        <legend class="mb-2.5 text-sm font-semibold">Availability −</legend>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="accent-[#ff5722]"> In stock only</label>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="accent-[#ff5722]"> Student discount eligible</label>
+      </fieldset>
+      <a href="ai-assistant.html" class="rounded-2xl border border-line bg-surface p-[18px] leading-[1.6]">
+        <span class="block text-sm font-semibold">Need a hand?</span>
+        <span class="text-[13px] text-muted">Ask AI which specs your course actually needs.</span>
+      </a>
+    </aside>
+
+    <!-- Results -->
+    <section class="min-w-0 flex-1">
+      <div id="grid" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"></div>
+      <p id="empty" class="hidden rounded-2xl border border-line bg-surface p-8 text-center text-muted">No products match. <button id="empty-clear" type="button" class="text-accent">Clear filters</button></p>
+      <div class="mt-6 flex items-center justify-between gap-4">
+        <p class="text-xs text-muted">Showing all <span id="count2">15</span> products</p>
+        <span class="rounded-lg border border-line bg-surface px-3.5 py-2 text-[13px] font-semibold text-snow">Page 1 of 1</span>
+      </div>
+    </section>
+  </div>
+
+  <p class="text-[13px] text-nav">Compatibility essentials: ESP32 GPIO is not 5V tolerant. Level-shift HC-SR04 echo for ESP32. Use a motor driver and a separate suitable motor supply.</p>
+</main>
+<div id="site-footer"></div>
+
+<script>
+const AIR = 'product-detail.html';
+const P = [
+  {g:'Arduino boards', img:'uno.png', cat:'Arduino board', name:'Arduino Uno R3-compatible', spec:'ATmega328P · 5V logic', price:14.99},
+  {g:'Arduino boards', img:'nano.png', cat:'Arduino board', name:'Arduino Nano-compatible', spec:'ATmega328P · compact · 5V logic', price:7.99},
+  {g:'ESP32/Wi-Fi boards', img:'esp32.png', cat:'ESP32 board', name:'ESP32 DevKit V1', spec:'Wi-Fi + Bluetooth · 3.3V logic', price:8.99},
+  {g:'Sensors', img:'hc-sr04.png', cat:'Sensor', name:'HC-SR04 Ultrasonic Sensor', spec:'Distance sensing · 5V supply/echo', price:2.49},
+  {g:'Sensors', img:'dht22.png', cat:'Sensor', name:'DHT22 Temp &amp; Humidity', spec:'3.3–5V supply', price:5.99},
+  {g:'Motors & drivers', img:'sg90.png', cat:'Motor', name:'SG90 Micro Servo', spec:'PWM control · 4.8–6V power', price:3.49},
+  {g:'Motors & drivers', img:'gear-motor.png', cat:'Motor', name:'6V DC Gear Motor', spec:'Requires driver + separate power', price:4.99},
+  {g:'Motors & drivers', img:'l298n.png', cat:'Motor driver', name:'L298N Motor Driver Module', spec:'Dual H-bridge · external motor supply', price:3.99},
+  {g:'Prototyping supplies', img:'breadboard.png', cat:'Prototyping supplies', name:'Breadboard + Jumper Wire Pack', spec:'830-point solderless board', price:5.99},
+  {g:'Laptops', img:'laptop-air.png', cat:'Student favorite', name:'Circuit Air 14', spec:'Ryzen 5 · 16GB RAM · 512GB SSD', rating:'4.8 &nbsp;·&nbsp; 248 reviews', price:649, was:749, href:AIR},
+  {g:'Laptops', img:'laptop-pro.png', cat:'Extra performance', name:'Circuit Pro 15', spec:'Ryzen 7 · 16GB RAM · 1TB SSD', rating:'4.8 &nbsp;·&nbsp; 86 reviews', price:899, was:999},
+  {g:'Laptops', img:'laptop-air.png', cat:'Certified renewed', name:'Circuit Air 14 · Renewed', spec:'Grade A · 16GB RAM · 512GB SSD', rating:'4.8 &nbsp;·&nbsp; 86 reviews', price:499, was:649, href:AIR},
+  {g:'Laptops', img:'laptop-air.png', cat:'More room for coursework', name:'Circuit Air 14 · 1TB', spec:'Ryzen 5 · 16GB RAM · 1TB SSD', rating:'4.8 &nbsp;·&nbsp; 86 reviews', price:699, was:799, href:AIR},
+  {g:'Laptops', img:'laptop-pro.png', cat:'Room for bigger projects', name:'Circuit Pro 15 · 2TB', spec:'Ryzen 7 · 16GB RAM · 2TB SSD', rating:'4.8 &nbsp;·&nbsp; 86 reviews', price:999, was:1099},
+  {g:'Laptops', img:'laptop-air.png', cat:'Temporarily out of stock', amber:true, name:'Circuit Air 14 · Grade B', spec:'Renewed · 16GB RAM · 512GB SSD', rating:'4.8 &nbsp;·&nbsp; 86 reviews', price:449, was:649, href:AIR},
+];
+const q = (new URLSearchParams(location.search).get('q') || '').toLowerCase();
+const grid = document.getElementById('grid');
+const boxes = [...document.querySelectorAll('[data-group] input')];
+const priceOk = (p, v) => v === 'u500' ? p < 500 : v === 'u1000' ? p < 1000 : p > 1000;
+
+function render() {
+  const cats = boxes.filter(b => b.checked && b.closest('[data-group]').dataset.group === 'cat').map(b => b.value.replace('&amp;', '&'));
+  const prices = boxes.filter(b => b.checked && b.closest('[data-group]').dataset.group === 'price').map(b => b.value);
+  const list = P.filter(p =>
+    (!cats.length || cats.includes(p.g)) &&
+    (!prices.length || prices.some(v => priceOk(p.price, v))) &&
+    (!q || (p.name + p.spec + p.cat + p.g).toLowerCase().includes(q)));
+  grid.innerHTML = list.map(p => Circuit.card(p)).join('');
+  document.getElementById('count').textContent = document.getElementById('count2').textContent = list.length;
+  document.getElementById('empty').classList.toggle('hidden', list.length > 0);
+}
+boxes.forEach(b => b.addEventListener('change', render));
+const clear = () => { boxes.forEach(b => b.checked = false); history.replaceState(null, '', 'catalog.html'); location.reload(); };
+document.getElementById('clear').onclick = document.getElementById('empty-clear').onclick = clear;
+document.getElementById('toggle-filters').onclick = () => {
+  const f = document.getElementById('filters');
+  f.classList.toggle('hidden'); f.classList.toggle('flex');
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Kits · circuit</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="site.js"></script>
+</head>
+<body class="bg-ink font-sans text-white antialiased" data-nav="Project Kits">
+<div id="site-header"></div>
+
+<main class="flex flex-col gap-8 px-5 pb-12 pt-9 sm:px-10 lg:px-20">
+  <div class="flex flex-col gap-3">
+    <h1 class="text-[32px] font-semibold text-snow">Project Kits</h1>
+    <p class="text-sm text-muted">Choose a project. Build your shopping list. Buy each part separately.</p>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div id="filters" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+    <p class="text-[13px] text-nav"><span id="count">3</span> project lists</p>
+  </div>
+
+  <div class="flex items-center gap-3 rounded-xl border border-edge bg-tint p-[18px]">
+    <img src="assets/list-checks.svg" alt="" class="size-5 shrink-0">
+    <p class="text-[13px] leading-normal text-nav">Kits are shopping lists, not prepackaged retailer bundles. No single purchase link buys the whole kit. Subtotals cover only the listed parts.</p>
+  </div>
+
+  <div id="kits" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+
+  <div class="flex flex-col items-start gap-4 rounded-2xl border border-edge bg-tint p-6 sm:flex-row sm:items-center sm:gap-6">
+    <img src="assets/sparkles.svg" alt="" class="size-[26px] shrink-0">
+    <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+      <h2 class="text-lg font-semibold text-snow">Check compatibility before you buy.</h2>
+      <p class="text-[13px] leading-normal text-muted">Check board logic levels, sensor interfaces and power requirements. Verify AI advice with component specifications.</p>
+    </div>
+    <a href="ai-assistant.html" class="flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-[13px] font-semibold text-snow">Ask AI Assistant →</a>
+  </div>
+
+  <section id="parts" class="flex flex-col gap-6 scroll-mt-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-col gap-2">
+        <h2 class="text-[26px] font-semibold text-snow">Shop the individual parts</h2>
+        <p class="text-[13px] text-muted">Match quantities to your chosen kit. Shared parts are shown once below.</p>
+      </div>
+      <a href="catalog.html" class="text-[13px] font-semibold text-accent">Browse Catalog →</a>
+    </div>
+    <div id="parts-grid" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4"></div>
+    <p class="text-[13px] text-nav">Illustrative USD starting prices, not verified retailer prices. Confirm retailer prices, availability and specifications before buying.</p>
+    <p class="text-[13px] text-nav">Using HC-SR04 with ESP32 instead? Its 5V echo needs level shifting. ESP32 GPIO is not 5V tolerant. Motors need a driver and an appropriate separate supply.</p>
+  </section>
+</main>
+<div id="site-footer"></div>
+
+<script>
+const KITS = [
+  { cat:'Sensing & motion', icon:'ruler', level:'Beginner · Sensing &amp; motion', title:'First Arduino Project Kit',
+    desc:'Read distance and move a servo in response.',
+    items:[['Uno R3-compatible board',1,14.99],['HC-SR04 sensor',1,2.49],['SG90 servo',1,3.49],['Breadboard + jumper pack',1,5.99]],
+    warn:'Requires USB power/cable and an appropriate separate servo supply where needed. These are not included in the subtotal.' },
+  { cat:'Wi-Fi monitoring', icon:'thermometer', level:'Beginner · Wi-Fi monitoring', title:'Smart Dorm Monitor Kit',
+    desc:'Monitor temperature and humidity over Wi-Fi.',
+    items:[['ESP32 DevKit V1',1,8.99],['DHT22 sensor',1,5.99],['Breadboard + jumper pack',1,5.99]],
+    warn:'Check DHT22 breakout/pull-up needs. Power cable/supply and any required pull-up are not included. ESP32 GPIO is not 5V tolerant.' },
+  { cat:'Motor control', icon:'bot', level:'Beginner + · Motor control', title:'Mini Rover Electronics Kit',
+    desc:'Practice two-motor control. Electronics only, not a complete working rover.',
+    items:[['Uno R3-compatible board',1,14.99],['L298N module',1,3.99],['6V DC gear motors',2,4.99],['Breadboard + jumper pack',1,5.99]],
+    warn:'Not included: chassis, wheels, batteries, suitable regulated power and cables. Never power motors from GPIO; use the driver and a separate suitable supply.' },
+];
+const FILTERS = ['All projects', 'Sensing & motion', 'Wi-Fi monitoring', 'Motor control'];
+let active = 'All projects';
+
+const kitCard = k => {
+  const total = k.items.reduce((s, [, n, p]) => s + n * p, 0);
+  const rows = k.items.map(([n, q, p]) => `<div class="flex gap-2.5 text-xs leading-normal"><span class="min-w-0 flex-1 text-snow">${n}</span><span class="whitespace-nowrap text-nav">${q} × ${Circuit.money(p)}</span></div>`).join('');
+  return `
+<article class="flex min-w-0 flex-col gap-[18px] rounded-2xl border border-line bg-surface p-6">
+  <div class="flex items-center gap-3"><img src="assets/${k.icon}.svg" alt="" class="size-[26px]"><span class="text-xs text-accent">${k.level}</span></div>
+  <h2 class="text-[23px] font-semibold leading-tight text-snow">${k.title}</h2>
+  <p class="text-sm leading-normal text-nav md:min-h-[63px]">${k.desc}</p>
+  <hr class="border-line">
+  <div class="flex flex-col gap-3">
+    <p class="text-[11px] font-semibold text-nav">SHOPPING LIST · SEPARATE PARTS</p>${rows}
+  </div>
+  <div class="mt-auto flex items-center justify-between">
+    <span class="text-xs text-nav">Indicative parts subtotal</span>
+    <span class="text-2xl font-semibold text-snow">${Circuit.money(total)}</span>
+  </div>
+  <div class="flex flex-col gap-[7px] rounded-lg bg-ink p-3.5 text-xs">
+    <p class="font-semibold text-accent">Before you buy</p>
+    <p class="leading-normal text-nav">${k.warn}</p>
+  </div>
+  <div class="flex gap-2.5">
+    <a href="#parts" class="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-accent px-4 py-2.5 text-center text-[13px] font-semibold text-ink">View parts ↓</a>
+    <button type="button" data-kit class="flex min-h-11 flex-1 items-center justify-center rounded-lg border border-line bg-surface px-4 py-2.5 text-[13px] font-semibold text-snow">Save kit</button>
+  </div>
+</article>`;
+};
+
+function draw() {
+  const list = KITS.filter(k => active === 'All projects' || k.cat === active);
+  document.getElementById('kits').innerHTML = list.map(kitCard).join('');
+  document.getElementById('count').textContent = list.length;
+  document.getElementById('filters').innerHTML = FILTERS.map(f =>
+    `<button type="button" data-f="${f}" class="shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-medium ${f === active ? 'border-accent bg-accent text-ink' : 'border-line bg-surface text-nav hover:text-white'}">${f}</button>`).join('');
+}
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-f]'); if (f) { active = f.dataset.f; draw(); }
+  const s = e.target.closest('[data-kit]');
+  if (s) { const on = s.dataset.on !== '1'; s.dataset.on = on ? '1' : '0'; s.textContent = on ? 'Saved ✓' : 'Save kit'; }
+});
+draw();
+
+const parts = [
+  {img:'uno.png', cat:'Arduino board', name:'Arduino Uno R3-compatible board', spec:'ATmega328P · 5V logic', price:14.99, note:'1× Arduino kit · 1× Rover kit'},
+  {img:'hc-sr04.png', cat:'Sensor', name:'HC-SR04 Ultrasonic Sensor', spec:'Distance sensing · 5V supply/echo', price:2.49, note:'1× Arduino kit'},
+  {img:'sg90.png', cat:'Motor', name:'SG90 Micro Servo', spec:'PWM control · 4.8–6V power', price:3.49, note:'1× Arduino kit'},
+  {img:'breadboard.png', cat:'Prototyping supplies', name:'Breadboard + Jumper Wire Pack', spec:'830-point solderless breadboard', price:5.99, note:'1× in each kit'},
+  {img:'esp32.png', cat:'ESP32 board', name:'ESP32 DevKit V1', spec:'Wi-Fi + Bluetooth · 3.3V logic', price:8.99, note:'1× Dorm monitor kit'},
+  {img:'dht22.png', cat:'Sensor', name:'DHT22 Temperature &amp; Humidity Sensor', spec:'3.3–5V supply', price:5.99, note:'1× Dorm monitor kit'},
+  {img:'l298n.png', cat:'Motor driver', name:'L298N Motor Driver Module', spec:'Dual H-bridge · external motor supply', price:3.99, note:'1× Rover kit'},
+  {img:'gear-motor.png', cat:'Motor', name:'6V DC Gear Motor', spec:'Requires a suitable motor driver', price:4.99, note:'2× Rover kit · $9.98 for two'},
+];
+document.getElementById('parts-grid').innerHTML = parts.map(p => Circuit.card(p, {save:true})).join('');
+</script>
+</body>
+</html>
