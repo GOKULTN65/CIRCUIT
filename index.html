@@ -1,86 +1,148 @@
 <!DOCTYPE html>
-<html lang="ta" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RoboCircuits - Student Tech, Simplified</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#ff4500',
-                        darkBg: '#0f0f11',
-                        cardBg: '#18181b'
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circuit – Student tech, simplified</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body class="bg-darkBg text-gray-100 font-sans min-h-screen flex flex-col selection:bg-primary selection:text-white">
-
-    <!-- Network / Signal Error Banner (Hidden by default) -->
-    <div id="network-error-banner" class="hidden bg-red-600 text-white text-xs py-1 px-4 text-center font-medium flex items-center justify-center gap-2">
-        <i class="fa-solid fa-triangle-exclamation animate-pulse"></i> Something went wrong / Weak Signal detected. Reconnecting...
+<body>
+  <header class="site-header">
+    <div class="container main-nav">
+      <a class="wordmark" href="index.html">ϟ circuit</a>
+      <form class="search" role="search">
+        <img src="assets/icon-search.svg" alt="" width="18" height="18">
+        <label class="visually-hidden" for="q">Search</label>
+        <input id="q" type="search" placeholder="Search Sensors, Arduino, Motors, ESP32...">
+      </form>
+      <a class="btn btn--violet" href="ai-assistant.html" style="min-height:44px">AI Assistant</a>
     </div>
+    <nav class="container dept-nav" aria-label="Departments">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="project-kits.html">Project Kits</a>
+      <a href="ai-assistant.html">AI Assistant</a>
+      <a href="saved-items.html">Saved Items</a>
+      <a href="support.html">Support</a>
+      <a href="sign-in.html">Account</a>
+    </nav>
+  </header>
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-50 bg-darkBg/90 backdrop-blur-md border-b border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-8">
-                <a href="index.html" class="flex items-center gap-2 text-xl font-bold tracking-wider text-white">
-                    <span class="text-primary"><i class="fa-solid fa-microchip"><b></i></span> RoboCircuits
-                </a>
-                <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-                    <a href="index.html" class="text-primary">Home</a>
-                    <a href="catalog.html" class="text-gray-300 hover:text-white">Catalog</a>
-                    <a href="project-kits.html" class="text-gray-300 hover:text-white">Project Kits</a>
-                    <a href="ai-assistant.html" class="text-gray-300 hover:text-white flex items-center gap-1">AI Assistant</a>
-                    <a href="account.html" class="text-gray-300 hover:text-white">Account</a>
-                </nav>
-            </div>
-            <div class="flex items-center gap-4">
-                <button onclick="toggleCart()" class="relative bg-gray-800 hover:bg-gray-700 text-white px-3.5 py-2 rounded-lg text-sm flex items-center gap-2 border border-gray-700 transition">
-                    <i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count" class="bg-primary text-white text-xs px-1.5 py-0.5 rounded-full">0</span>
-                </button>
-                <a href="ai-assistant.html" class="bg-primary hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-lg shadow-primary/20">
-                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> AI Assistant
-                </a>
-            </div>
+  <main class="container home">
+    <section class="card hero">
+      <div class="hero__story">
+        <span class="pill">BIG IDEAS. STUDENT-SIZED PRICES.</span>
+        <h1>Your next chapter.<br>Better equipped.</h1>
+        <p class="hero__lead">Find student tech for your course, space and budget.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="catalog.html">Shop student essentials →</a>
+          <a class="btn btn--violet" href="ai-assistant.html">Ask Circuit AI</a>
         </div>
-    </header>
+        <p class="hero__note">Student prices. Honest advice. No tech overwhelm.</p>
+      </div>
+      <div class="hero__scene">
+        <img src="assets/hero-study-setup.png" alt="Laptop, headphones and desk lamp on a study desk">
+        <a class="price-badge" href="product-detail.html">
+          <div><span>MEET CIRCUIT AIR 14</span><strong>More possibility. From $649.</strong></div>
+          <img src="assets/icon-arrow-up-right.svg" alt="" width="20" height="20">
+        </a>
+      </div>
+    </section>
 
-    <!-- Main Content -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
-        <!-- Hero Section -->
-        <div class="relative bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-8 md:p-12 border border-gray-800 mb-10 overflow-hidden">
-            <div class="max-w-xl">
-                <span class="bg-primary/20 text-primary text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Student Tech Store</span>
-                <h1 class="text-3xl md:text-5xl font-extrabold mt-4 mb-4 leading-tight">Your next chapter. <br><span class="text-primary">Better equipped.</span></h1>
-                <p class="text-gray-400 text-sm md:text-base mb-6">Find student tech for your course, space and budget. Live store prices and automated affiliate tracking.</p>
-                <a href="catalog.html" class="inline-block bg-primary hover:bg-orange-600 text-white font-medium px-6 py-3 rounded-xl transition shadow-lg shadow-primary/30">Browse Catalog</a>
-            </div>
+    <section class="section">
+      <div class="section__head"><h2>A little of everything you need.</h2><a href="catalog.html">View Catalog →</a></div>
+      <div class="tiles">
+        <a class="card tile" href="catalog.html"><img src="assets/icon-laptop.svg" alt="" width="30" height="30"><strong>Laptops &amp; tablets</strong><span>For every lecture →</span></a>
+        <a class="card tile" href="catalog.html"><img src="assets/icon-headphones.svg" alt="" width="30" height="30"><strong>Audio</strong><span>Find your focus →</span></a>
+        <a class="card tile" href="catalog.html"><img src="assets/icon-plug-zap.svg" alt="" width="30" height="30"><strong>Power &amp; cables</strong><span>Stay connected →</span></a>
+        <a class="card tile" href="catalog.html"><img src="assets/icon-lamp-desk.svg" alt="" width="30" height="30"><strong>Dorm essentials</strong><span>Make room for you →</span></a>
+        <a class="card tile" href="project-kits.html"><img src="assets/icon-cpu.svg" alt="" width="30" height="30"><strong>Project kits</strong><span>Bring ideas to life →</span></a>
+        <a class="card tile" href="catalog.html"><img src="assets/icon-keyboard.svg" alt="" width="30" height="30"><strong>Accessories</strong><span>The finishing touches →</span></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__head"><h2>Campus favorites. For a reason.</h2><a href="catalog.html">View Catalog →</a></div>
+      <div class="products">
+        <article class="card product">
+          <img class="product__img" src="assets/product-laptop.png" alt="Circuit Air 14 laptop">
+          <div class="product__info">
+            <p class="product__tag">Student favorite</p>
+            <p class="product__name"><a href="product-detail.html">Circuit Air 14</a></p>
+            <p>Ryzen 5 · 16GB RAM · 512GB SSD</p><p>★ 4.8 · 248 reviews</p>
+            <p class="price">$649.00<s>$749.00</s></p>
+          </div>
+          <a class="btn btn--accent btn--sm btn--block" href="continue-to-retailer.html">Buy via Direct Link (Amazon / Robu.in)</a>
+        </article>
+        <article class="card product">
+          <img class="product__img" src="assets/product-headphones.png" alt="QuietMode ANC Headphones">
+          <div class="product__info">
+            <p class="product__tag">Save $20</p>
+            <p class="product__name"><a href="product-detail.html">QuietMode ANC Headphones</a></p>
+            <p>40-hour battery · Bluetooth 5.3</p><p>★ 4.8 · 86 reviews</p>
+            <p class="price">$79.00<s>$99.00</s></p>
+          </div>
+          <a class="btn btn--accent btn--sm btn--block" href="continue-to-retailer.html">Buy via Direct Link (Amazon / Robu.in)</a>
+        </article>
+        <article class="card product">
+          <img class="product__img" src="assets/product-lamp.png" alt="Focus LED Desk Lamp">
+          <div class="product__info">
+            <p class="product__tag">Dorm essential</p>
+            <p class="product__name"><a href="product-detail.html">Focus LED Desk Lamp</a></p>
+            <p>Dimmable · USB-C powered</p><p>★ 4.8 · 86 reviews</p>
+            <p class="price">$29.00<s>$39.00</s></p>
+          </div>
+          <a class="btn btn--accent btn--sm btn--block" href="continue-to-retailer.html">Buy via Direct Link (Amazon / Robu.in)</a>
+        </article>
+        <article class="card product">
+          <img class="product__img" src="assets/product-hub.png" alt="Link 6-in-1 USB-C Hub">
+          <div class="product__info">
+            <p class="product__tag">Perfect together</p>
+            <p class="product__name"><a href="product-detail.html">Link 6-in-1 USB-C Hub</a></p>
+            <p>HDMI 4K · USB-A · 100W PD</p><p>★ 4.8 · 86 reviews</p>
+            <p class="price">$39.00<s>$49.00</s></p>
+          </div>
+          <a class="btn btn--accent btn--sm btn--block" href="continue-to-retailer.html">Buy via Direct Link (Amazon / Robu.in)</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="ai">
+      <div class="ai__intro">
+        <span class="pill">YOUR FRIEND WHO KNOWS TECH</span>
+        <h2>Less spec searching.<br>More “that’s the one.”</h2>
+        <p>Share your course and budget. Get a short list with clear reasons.</p>
+        <a class="btn btn--ghost" href="ai-project-planner.html">Find my perfect fit ✧</a>
+        <p class="disclaimer">AI advice can be wrong. Check before buying.</p>
+      </div>
+      <div class="card chat">
+        <p class="chat__q">Computer science setup under $800?</p>
+        <p class="chat__a">Laptop, hub and lamp: $736.56 total.</p>
+        <div class="setup">
+          <img src="assets/product-laptop.png" alt="">
+          <div class="setup__summary">
+            <p class="setup__title">Your everyday study setup</p>
+            <p class="setup__items">Laptop + hub + desk lamp</p>
+            <p class="setup__total">$736.56 total</p>
+            <p class="setup__budget">$63.44 under your budget ✓</p>
+            <a class="btn btn--accent btn--sm btn--block" href="continue-to-retailer.html">Buy via Direct Link (Amazon / Robu.in)</a>
+          </div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <!-- Featured Products -->
-        <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
-            <i class="fa-solid fa-bolt text-primary"></i> Campus Favorites. Live Store Prices.
-        </h2>
-        
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            <!-- Products injected dynamically via site.js -->
-        </div>
-    </main>
+  <footer class="site-footer">
+    <div class="container">
+      <strong>circuit · Student tech, simplified.</strong>
+      <small>© 2026 Circuit · Prices and availability vary by retailer.</small>
+    </div>
+  </footer>
 
-    <!-- Footer -->
-    <footer class="bg-cardBg border-t border-gray-800 mt-16 py-8 text-center text-gray-400 text-sm">
-        <p>&copy; 2026 RoboCircuits. All rights reserved. Powered by Student Tech Hub.</p>
-    </footer>
-
-    <script src="site.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
